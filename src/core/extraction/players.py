@@ -52,7 +52,7 @@ class PlayerDetector:
         """Run YOLO detection on a single frame and return a list of player dictionaries.
 
         The returned list contains dictionaries with court coordinates (c_x, c_y)
-        and the original bounding‑box coordinates (x1, y1, x2, y2).
+        and the original bounding‑box coordinates (x1, y1, x2, y2). 
         """
         players_pos = []
         results = self.yolo.predict(frame, verbose=False)
@@ -179,6 +179,9 @@ class PlayerExtractionPipeline:
         are performed to land precisely on ``target_frame``.
         """
         """Seek to exact frame, correcting for compression-induced drift."""
+        # TODO: ensure that there is no over read - i.e. cap.read stops at max frames for a video and doesnt overshoot
+        if target_frame > self._total_frames(cap):
+            target_frame = self._total_frames(cap) - 1 # total_frames is 1 based indexing but frame indices are 0 based
         cap.set(cv2.CAP_PROP_POS_FRAMES, target_frame)
         actual = int(cap.get(cv2.CAP_PROP_POS_FRAMES))
         if actual != target_frame:
