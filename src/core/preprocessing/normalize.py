@@ -1,11 +1,12 @@
-import pandas as pd
-import numpy as np
-from pathlib import Path
 import json
 import os
-import yaml
+
+import numpy as np
+import pandas as pd
+
 from src.core.utils.configs import PathResolver
 from src.core.utils.logger import get_logger
+
 
 class BadmintonNormalizer:
     """
@@ -136,7 +137,7 @@ class BadmintonNormalizer:
             report['coord_stats'][col] = {
                 'min': float(min_v),
                 'max': float(max_v),
-                'count': int(len(col_valid)),
+                'count': len(col_valid),
                 'nans': int(df_norm[col].isna().sum())
             }
             
@@ -170,7 +171,7 @@ class NormalizeDatasetPipeline:
         self.logger.info(f"      Loaded {len(df):,} rows × {len(df.columns)} columns")
         
         # Normalize
-        self.logger.info(f"\n[2/4] Normalizing coordinates to [0, 1]...")
+        self.logger.info("\n[2/4] Normalizing coordinates to [0, 1]...")
         self.normalizer = BadmintonNormalizer()
         df_norm, bounds = self.normalizer.process_dataframe(df)
         
@@ -179,17 +180,17 @@ class NormalizeDatasetPipeline:
         self.logger.info(f"      Preserved NaNs: {self.normalizer.stats['nans_preserved']:,}")
         
         # Validate
-        self.logger.info(f"\n[3/4] Validating normalized data...")
+        self.logger.info("\n[3/4] Validating normalized data...")
         validation = self.normalizer.validate_normalized(df_norm)
         
         if validation['valid']:
-            self.logger.info(f"      ✓ All coordinates in valid [0, 1] range")
+            self.logger.info("      ✓ All coordinates in valid [0, 1] range")
         else:
-            self.logger.critical(f"      ✗ VALIDATION FAILED:")
+            self.logger.critical("      ✗ VALIDATION FAILED:")
             for violation in validation['violations']:
                 self.logger.warning(f"        - {violation}")
         
-        self.logger.info(f"\n      Coordinate statistics:")
+        self.logger.info("\n      Coordinate statistics:")
         for coord, stats_coord in sorted(validation['coord_stats'].items()):
             if stats_coord['count'] > 0:
                 self.logger.info(f"        {coord:15} | [{stats_coord['min']:.4f}, {stats_coord['max']:.4f}] "

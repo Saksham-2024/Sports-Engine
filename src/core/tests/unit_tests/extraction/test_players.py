@@ -1,13 +1,15 @@
-import os
-import cv2
 import json
-import pytest
+import os
 import pathlib
+
+import cv2
 import numpy as np
-import pandas as pd
+import pytest
 from ultralytics import YOLO
-from src.core.utils.configs import PathResolver
+
 from src.core.extraction.players import PlayerDetector, PlayerExtractionPipeline
+from src.core.utils.configs import PathResolver
+
 
 class TestPlayerDetector:
     

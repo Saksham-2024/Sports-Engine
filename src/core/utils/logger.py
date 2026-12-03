@@ -1,12 +1,11 @@
 import logging
 import sys
 from pathlib import Path
-from typing import Optional
 
 
 def get_logger(
     name: str = __name__,
-    log_file: Optional[Path] = None,
+    log_file: Path | None = None,
     level: int = logging.INFO
 ) -> logging.Logger:
     """

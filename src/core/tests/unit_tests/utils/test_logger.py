@@ -1,8 +1,8 @@
-import pytest
 import logging
 import sys
-from pathlib import Path
+
 from src.core.utils.logger import get_logger
+
 
 def test_get_logger_console_only():
     """Test get_logger returns a logger with only a StreamHandler by default."""

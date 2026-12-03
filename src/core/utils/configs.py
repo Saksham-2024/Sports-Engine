@@ -1,6 +1,7 @@
 from pathlib import Path
-from typing import Any, Union
+
 import yaml
+
 
 class PathResolver:
     def __init__(self):

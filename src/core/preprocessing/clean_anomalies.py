@@ -1,10 +1,12 @@
-import pandas as pd
-import numpy as np
-from pathlib import Path
 import json
 import os
+
+import numpy as np
+import pandas as pd
+
 from src.core.utils.configs import PathResolver
 from src.core.utils.logger import get_logger
+
 
 class XYAnomalyHandler:
     """Handle scattered XY anomalies in shuttle coordinates."""
@@ -251,8 +253,8 @@ class CleanDatasetPipeline:
         self.logger.info(f"      Loaded {len(df):,} rows × {len(df.columns)} columns")
         
         # Process
-        self.logger.info(f"\n[2/3] Cleaning XY anomalies...")
-        self.logger.info(f"      Strategy: interpolate ≤5 | mask 5-10 | split >10 frames")
+        self.logger.info("\n[2/3] Cleaning XY anomalies...")
+        self.logger.info("      Strategy: interpolate ≤5 | mask 5-10 | split >10 frames")
         self.handler = XYAnomalyHandler(
             x_bounds=(-1, 6.5),
             y_bounds=(-1, 14.5),
@@ -261,7 +263,7 @@ class CleanDatasetPipeline:
         )
         df_cleaned, stats, mapping = self.handler.process_dataframe(df)
         
-        self.logger.info(f"\n      Results:")
+        self.logger.info("\n      Results:")
         self.logger.info(f"        Segments processed: {stats['segments_processed']}")
         self.logger.info(f"        Anomalies interpolated: {stats['anomalies_interpolated']} "
             f"({stats['frames_interpolated']} frames)")

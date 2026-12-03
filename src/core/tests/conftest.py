@@ -1,5 +1,7 @@
 import os
+
 import pytest
+
 
 def _snapshot(dirs):
     """{file path: last-modified time} for every file under the given folders."""

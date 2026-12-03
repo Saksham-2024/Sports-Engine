@@ -1,16 +1,19 @@
-import re
-import os
-import json
-import torch 
 import itertools
+import json
+import os
+import re
 import subprocess
-import pandas as pd
-from tqdm import tqdm
-from typing import NamedTuple
-from enum import IntEnum, Enum
-from src.core.utils.logger import get_logger
-from src.core.utils.configs import PathResolver
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from enum import Enum, IntEnum
+from typing import NamedTuple
+
+import pandas as pd
+import torch
+from tqdm import tqdm
+
+from src.core.utils.configs import PathResolver
+from src.core.utils.logger import get_logger
+
 
 def _is_retryable(returncode, msg):
     if returncode < 0 or any(term in msg.lower() for term in ["OOM", "out of memory"]):
@@ -82,7 +85,7 @@ class ShuttleDetector:
             raise DataLoadError(ExitCodes.NO_FILE_FOUND, msg)
             
         except UnicodeDecodeError:
-            msg = f"Segment file is not encoded using 'utf-8' encoding"
+            msg = "Segment file is not encoded using 'utf-8' encoding"
             raise DataLoadError(ExitCodes.ENCODING_ERROR, msg)
 
         except PermissionError:
@@ -309,7 +312,7 @@ class ShuttleExtractionPipeline:
                     results[match_stem] = exec_status
                 except Exception as e:
                     results[match_stem] = {-1: SegmentStatus(ok=False, returncode=ExitCodes.WORKER_CRASHED, message=str(e),outcome=SegmentOutcome.FAILED)}
-                    self.logger.exception(f"Match {match_stem} -- {str(e)}")
+                    self.logger.exception(f"Match {match_stem} -- {e!s}")
                 
         failed_matches, failed_segments, possible_retries, total_completed, total_retries, total_fails = self._summarize(results)
         self.logger.info(f"Total segments processed successfully {total_completed} across {len(results) - len(failed_matches)} processed videos")

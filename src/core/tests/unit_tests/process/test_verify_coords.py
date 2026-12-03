@@ -1,10 +1,11 @@
 
-import pytest
-import numpy as np
+
 import pandas as pd
-import os
+import pytest
+
 from src.core.process.verify_coords import CoordinateVerifier
 from src.core.utils.configs import PathResolver
+
 
 class TestCoordinateVerifier:
     @pytest.fixture

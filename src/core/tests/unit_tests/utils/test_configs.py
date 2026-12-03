@@ -1,7 +1,10 @@
-import pytest
-from unittest.mock import patch, MagicMock
 from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
 from src.core.utils.configs import PathResolver
+
 
 def test_path_resolver_init_success():
     """Test PathResolver successfully finds the config and project root."""

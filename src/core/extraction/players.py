@@ -1,13 +1,15 @@
-import os
-import sys
-import cv2
-import re
-import numpy as np
-import pickle
 import json
+import os
+import pickle
+import re
+
+import cv2
+import numpy as np
 from ultralytics import YOLO
+
 from src.core.utils.configs import PathResolver
 from src.core.utils.logger import get_logger
+
 """
 Core module for extracting player positions from match videos.
 

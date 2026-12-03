@@ -1,7 +1,6 @@
 from src.core.ingestion.downloader import Downloader
 from src.core.ingestion.transcoder import Transcoder
 
-
 video_links = [
     "https://www.youtube.com/watch?v=TXT-qlniM90",
     'https://www.youtube.com/watch?v=gloiZ_gTJaE',

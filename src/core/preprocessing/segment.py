@@ -1,16 +1,15 @@
-import argparse
-import os
-import cv2
 import json
+import os
+
+import cv2
 import torch
-import torch.nn as nn
-import torch.nn.functional as F
-from torchvision import transforms
 from PIL import Image
-import yaml
+from torchvision import transforms
+
+from src.core.models.SACNN import SACNN, ShotAngleQueue
 from src.core.utils.configs import PathResolver
 from src.core.utils.logger import get_logger
-from src.core.models.SACNN import SACNN, ShotAngleQueue
+
 
 class FormSegments:
     def __init__(self):

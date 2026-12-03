@@ -1,7 +1,10 @@
-from src.core.utils.configs import PathResolver
 import os
-from tqdm import tqdm
 import subprocess
+
+from tqdm import tqdm
+
+from src.core.utils.configs import PathResolver
+
 
 class Transcoder:
     def __init__(self):

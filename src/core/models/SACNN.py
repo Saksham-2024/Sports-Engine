@@ -1,12 +1,10 @@
-import torch
-import torch.nn as nn
 import torch.nn.functional as F
-from src.core.utils.configs import PathResolver
-from src.core.utils.logger import get_logger
+from torch import nn
+
 
 class SACNN(nn.Module):
     def __init__(self):
-        super(SACNN, self).__init__()
+        super().__init__()
         self.conv1 = nn.Conv2d(3, 32, kernel_size=(3, 3), stride=(1, 1), padding=1)
         self.pool1 = nn.MaxPool2d(kernel_size=(2, 2))
         self.bn1 = nn.BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
@@ -32,7 +30,7 @@ class SACNN(nn.Module):
         out = self.dropout(x)
         return out
 
-class ShotAngleQueue(object):
+class ShotAngleQueue:
     def __init__(self, max_len):
         self.max_len = max_len
         self.queue = []

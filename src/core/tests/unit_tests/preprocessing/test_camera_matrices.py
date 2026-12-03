@@ -1,15 +1,15 @@
-import pytest
+from unittest.mock import patch
+
 import numpy as np
-import pickle
-from unittest.mock import patch, MagicMock
-from pathlib import Path
-from src.core.utils.configs import PathResolver
+import pytest
+
 from src.core.preprocessing.camera_matrices import (
     CalibrationPipeline,
+    CalibrationUI,
     CameraPositionCalculator,
     HomographyCalculator,
-    CalibrationUI,
 )
+from src.core.utils.configs import PathResolver
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
 

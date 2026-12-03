@@ -1,12 +1,13 @@
+import json
+import os
+import pickle
+from typing import Any
+
 import cv2
 import numpy as np
-import pickle
-import os
-import json
-from typing import List, Optional, Tuple, Dict, Any
+
 from src.core.utils.configs import PathResolver
 from src.core.utils.logger import get_logger
-
 
 # ── 1. CourtPoints (ABC) ─────────────────────────────────────────────────────
 # Sole responsibility: hold the fixed 3D / 2D court coordinate arrays.
@@ -14,7 +15,7 @@ from src.core.utils.logger import get_logger
 class CourtPoints:
     """Holds the canonical 3D world-space and 2D real-world court coordinates."""
 
-    def __init__(self, court: Dict[str, float]):
+    def __init__(self, court: dict[str, float]):
         self.court_width = court['width']
         self.court_length = court['length']
         self.net_height = court['net_height']
@@ -56,7 +57,7 @@ class CalibrationUI:
     def __init__(self):
         self.logger = get_logger(__name__)
 
-    def collect_points(self, frame: np.ndarray) -> Optional[List[Tuple[int, int]]]:
+    def collect_points(self, frame: np.ndarray) -> list[tuple[int, int]] | None:
         """
         Display *frame* and wait for the user to click 6 court points.
 
@@ -64,7 +65,7 @@ class CalibrationUI:
             List of 6 (x, y) tuples on success.
             None if the user skips (S) or aborts (ESC).
         """
-        points: List[Tuple[int, int]] = []
+        points: list[tuple[int, int]] = []
         display = frame.copy()
 
         def click_event(event, x, y, flags, param):
@@ -128,11 +129,11 @@ class CalibrationUI:
 class HomographyCalculator(CourtPoints):
     """Pure math: 4 pixel corners → 3×3 homography matrix H."""
 
-    def __init__(self, court_dims: Dict[str, float]):
+    def __init__(self, court_dims: dict[str, float]):
         super().__init__(court_dims)
         self.logger = get_logger(__name__)
 
-    def calculate(self, points: List[Tuple[int, int]]) -> Optional[np.ndarray]:
+    def calculate(self, points: list[tuple[int, int]]) -> np.ndarray | None:
         """
         Args:
             points: 6 (x, y) pixel tuples (only the first 4 corners are used).
@@ -150,7 +151,7 @@ class HomographyCalculator(CourtPoints):
 class CameraPositionCalculator(CourtPoints):
     """Pure math: 6 pixel points + frame dims → K, R, tvec, camera_pos."""
 
-    def __init__(self, court_dims: Dict[str, float], frame_width: int,
+    def __init__(self, court_dims: dict[str, float], frame_width: int,
                  frame_height: int, video_name: str):
         super().__init__(court_dims)
         self.video_name = video_name
@@ -164,7 +165,7 @@ class CameraPositionCalculator(CourtPoints):
                               [0, 0,  1]], dtype=np.float64)   # intrinsic matrix
         self.dist = np.zeros((4, 1), dtype=np.float64)
 
-    def calculate(self, points: List[Tuple[int, int]]) -> Optional[Dict[str, Any]]:
+    def calculate(self, points: list[tuple[int, int]]) -> dict[str, Any] | None:
         """
         Args:
             points: 6 (x, y) pixel tuples.
@@ -221,9 +222,9 @@ class CalibrationPipeline:
 
     @staticmethod
     def _cached_basenames(d: dict) -> set:
-        return {os.path.basename(k) for k in d.keys()}
+        return {os.path.basename(k) for k in d}
 
-    def _load_caches(self) -> Tuple[dict, dict]:
+    def _load_caches(self) -> tuple[dict, dict]:
         """Load homography and camera-pose caches from disk, or return empty dicts."""
         matrices     = {}
         camera_poses = {}
@@ -274,7 +275,7 @@ class CalibrationPipeline:
 
     # ── Per-video calibration ─────────────────────────────────────────────────
 
-    def _load_frame(self, video_path: str, frame_no: int) -> Optional[np.ndarray]:
+    def _load_frame(self, video_path: str, frame_no: int) -> np.ndarray | None:
         """Read a single frame from *video_path* at *frame_no*. Returns None on failure."""
         cap = cv2.VideoCapture(video_path)
         if not cap.isOpened():
@@ -289,7 +290,7 @@ class CalibrationPipeline:
         return frame
 
     def _calibrate_homography(self, vid: str, video_path: str,
-                              start_frame: int) -> Optional[np.ndarray]:
+                              start_frame: int) -> np.ndarray | None:
         """
         Attempt up to 30 frames to collect 6 points and compute H.
         Returns the (3, 3) homography matrix or None.
@@ -319,7 +320,7 @@ class CalibrationPipeline:
         return None
 
     def _calibrate_camera_pose(self, vid: str, video_path: str,
-                               start_frame: int) -> Optional[Dict[str, Any]]:
+                               start_frame: int) -> dict[str, Any] | None:
         """
         Attempt up to 30 frames to collect 6 points and compute the camera pose.
         Returns a pose dict {K, R, tvec, camera_pos} or None.
@@ -355,9 +356,9 @@ class CalibrationPipeline:
 
     # ── Remaining-videos helper ───────────────────────────────────────────────
 
-    def _get_remaining_videos(self, videos: List[str],
+    def _get_remaining_videos(self, videos: list[str],
                               matrices: dict,
-                              camera_poses: dict) -> Dict[str, List[str]]:
+                              camera_poses: dict) -> dict[str, list[str]]:
         """Return {video: [tasks]} for any video not yet fully cached."""
         h_cached  = self._cached_basenames(matrices)
         cp_cached = self._cached_basenames(camera_poses)

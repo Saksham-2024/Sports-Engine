@@ -1,8 +1,11 @@
 import os
+
 import numpy as np
 import pandas as pd
+
 from src.core.utils.configs import PathResolver
 from src.core.utils.logger import get_logger
+
 
 class CoordinateVerifier:
     def __init__(self):
@@ -81,13 +84,13 @@ class CoordinateVerifier:
                 
         self.logger.info(f"  Active Play Frames: {active_mask.sum()}")
         if total_active_nans == 0:
-            self.logger.info(f"  Active Play Shuttle NaNs: 0  (✓ Perfect!)")
+            self.logger.info("  Active Play Shuttle NaNs: 0  (✓ Perfect!)")
         else:
             self.logger.info(f"  Active Play Shuttle NaNs: {total_active_nans} (across {contiguous_nan_blocks} distinct block(s))")
             if contiguous_nan_blocks == total_active_nans:
-                self.logger.info(f"    -> All NaNs are scattered (single frames).")
+                self.logger.info("    -> All NaNs are scattered (single frames).")
             else:
-                self.logger.info(f"    -> NaNs are clustered into contiguous chunks.")
+                self.logger.info("    -> NaNs are clustered into contiguous chunks.")
 
     def _check_kinematic_anomalies(self, valid):
         self.logger.info("\n[2] Kinematic & Velocity Anomalies")
@@ -125,9 +128,9 @@ class CoordinateVerifier:
         max_z = valid['shuttle_z'].max()
         self.logger.info(f"  Z-Height Range: [{min_z:.2f}m, {max_z:.2f}m]")
         if min_z < 0:
-            self.logger.warning(f"  ✗ WARNING: Negative Z coordinates detected!")
+            self.logger.warning("  ✗ WARNING: Negative Z coordinates detected!")
         else:
-            self.logger.info(f"  ✓ Z coordinates strictly >= 0.")
+            self.logger.info("  ✓ Z coordinates strictly >= 0.")
             
         in_court = valid[
             (valid['shuttle_x'] >= 0) & (valid['shuttle_x'] <= self.court_w) &
@@ -154,7 +157,7 @@ class CoordinateVerifier:
         mean_hit_dist = np.nanmean(hit_dist) if len(hit_dist) > 0 else np.nan
         self.logger.info(f"  Average distance to hitter: {mean_hit_dist:.2f}m")
         if len(ghost_hits) == 0:
-            self.logger.info(f"  Ghost Hits (>4m from player): 0 (✓ Assigned hitters are close)")
+            self.logger.info("  Ghost Hits (>4m from player): 0 (✓ Assigned hitters are close)")
         else:
             self.logger.warning(f"  Ghost Hits (>4m from player): {len(ghost_hits)} (✗ Tracking/Hitter assignment errors)")
             self.logger.info("    Sample ghost hits:")
@@ -189,7 +192,7 @@ class CoordinateVerifier:
 
         self.logger.info(f"  Total rallies that terminated on ground (Z=0): {grounded_rallies}")
         if sticky_failures == 0:
-            self.logger.info(f"  Sticky Logic Violations: 0 (✓ The shuttle stayed frozen)")
+            self.logger.info("  Sticky Logic Violations: 0 (✓ The shuttle stayed frozen)")
         else:
             self.logger.warning(f"  Sticky Logic Violations: {sticky_failures} (✗ The shuttle moved after hitting ground!)")
 

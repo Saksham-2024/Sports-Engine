@@ -1,8 +1,13 @@
-import pytest
 import numpy as np
 import pandas as pd
-from src.core.preprocessing.normalize import BadmintonNormalizer, NormalizeDatasetPipeline
+import pytest
+
+from src.core.preprocessing.normalize import (
+    BadmintonNormalizer,
+    NormalizeDatasetPipeline,
+)
 from src.core.utils.configs import PathResolver
+
 
 class TestBadmintonNormalizer:
     @pytest.fixture

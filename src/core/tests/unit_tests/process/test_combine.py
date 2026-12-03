@@ -1,13 +1,15 @@
 
-import math
-import pytest
 import logging
+import math
 import pathlib
+
 import numpy as np
 import pandas as pd
+import pytest
+
 from src.core.process.combine import Executer
 from src.core.utils.configs import PathResolver
-from src.core.utils.logger import get_logger
+
 
 class TestExecuter:
 

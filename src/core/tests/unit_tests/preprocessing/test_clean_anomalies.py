@@ -1,10 +1,14 @@
-import pytest
+
 import numpy as np
 import pandas as pd
-from pathlib import Path
-from unittest.mock import patch, MagicMock
+import pytest
+
+from src.core.preprocessing.clean_anomalies import (
+    CleanDatasetPipeline,
+    XYAnomalyHandler,
+)
 from src.core.utils.configs import PathResolver
-from src.core.preprocessing.clean_anomalies import XYAnomalyHandler, CleanDatasetPipeline
+
 
 class TestXYAnomalyHandler:
     @pytest.fixture

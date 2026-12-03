@@ -1,23 +1,22 @@
-import os
 import json
-import pytest
-import builtins
+import os
 import subprocess
-from pathlib import Path
 from concurrent.futures import Future
+from pathlib import Path
 from unittest.mock import patch
 
-import src.core.extraction.shuttle as shuttle
+import pytest
+
+from src.core.extraction import shuttle
 from src.core.extraction.shuttle import (
+    DataLoadError,
+    ExitCodes,
+    SegmentOutcome,
+    SegmentStatus,
     ShuttleDetector,
     ShuttleExtractionPipeline,
-    SegmentStatus,
-    SegmentOutcome,
-    ExitCodes,
-    DataLoadError,
     _is_retryable,
 )
-
 
 # =============================================================================
 # GROUP 0: shared fixtures and helpers

@@ -1,10 +1,14 @@
-import pytest
+import pickle
+
 import numpy as np
 import pandas as pd
-import torch
-import os
-import pickle
-from src.core.preprocessing.training_windows import TrainingWindowGenerator, FormTrainingWindows
+import pytest
+
+from src.core.preprocessing.training_windows import (
+    FormTrainingWindows,
+    TrainingWindowGenerator,
+)
+
 
 class TestTrainingWindowGenerator:
     @pytest.fixture

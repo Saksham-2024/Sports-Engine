@@ -1,7 +1,10 @@
 import os
-import yt_dlp
 from pathlib import Path
+
+import yt_dlp
+
 from src.core.utils.configs import PathResolver
+
 
 class Downloader:
     def __init__(self, urls):
