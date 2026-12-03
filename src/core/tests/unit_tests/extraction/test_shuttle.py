@@ -55,7 +55,6 @@ def _snapshot(dirs):
                 snap[full] = os.stat(full).st_mtime_ns
     return snap
 
-
 @pytest.fixture(scope="session", autouse=True)
 def real_data_untouched():
     """Guard 2 (runs once for the whole test session).
@@ -75,7 +74,6 @@ def real_data_untouched():
     after = _snapshot(dirs)
     changed = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
     assert not changed, f"Tests touched REAL data files: {changed[:20]}"
-
 
 class FakeResolver:
     """Stands in for PathResolver. Same two methods, but every path points into tmp_path,

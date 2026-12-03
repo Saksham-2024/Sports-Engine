@@ -118,7 +118,7 @@ class TestXYAnomalyHandler:
 
     def test_process_dataframe(self, handler, segment):
         # Not having a test_process_segment test here as this test automatically tests for that method as well
-        clean_df, stats = handler.process_dataframe(segment)
+        clean_df, stats, mapping = handler.process_dataframe(segment)
         interpolated_seg, masked_seg, split_seg = clean_df[clean_df["segment_idx"] == 1], clean_df[clean_df["segment_idx"] == 2], clean_df[clean_df["segment_idx"] == 3]
         assert len(interpolated_seg) == 10
         assert not any(interpolated_seg['shuttle_x'].isna())

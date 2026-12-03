@@ -8,3 +8,7 @@
 8. in the calieration pipeline classs inside run method, we check for if video doesnt have homography adn then get points and then if it doesnt have camera pos, we again ask users to click on points. this is redundant and frustrating. fix this (camera_matrice.py)
 9. keep in mind that default start frame in case no segments are available before homography/camera_pos calculation is 7500 - according to BWF videos. actual videos from real users may be short and we might kip through the entire video or most of 
 10. Verify test_physics.py and test_verify_coords.py to ensure mock data is of good quality and all cases are being covered.
+11. verify all configs and paths used in the refactor are also present in configs.yaml
+12. can implement a path builder method to build paths to desired destinations (such as source or save dirs) so that i dont need to rewrite path before running commands again and again
+13. verify better error handling and better test coverage (improve on the unit tests and add functional, component and integration tests) across the project
+14. break down functions even further wherever possible.

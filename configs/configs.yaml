@@ -14,6 +14,8 @@ dataset_creation:
   player_tracks_dir: "outputs/player_tracks"
   pre_final_csv: "outputs/pre_final_dataset.csv"
   transformer_dataset_csv: "outputs/transformer_dataset.csv"
+  max_parallel_matches: 4
+  retry_limit: 3
   
   # Calibration Caches
   homography_cache: "outputs/homography_cache.pkl"
@@ -73,5 +75,11 @@ naive_bayes:
 models:
   sacnn: "models/sacnn.pt"
   yolo: "models/yolov8m.pt"
+  tracknet: "src/TrackNetV3"
+  tracknet_venv: "src/TrackNetV3/tracknet"
 
 dev_mode: True
+
+tracknet:
+  inference:
+    batch_size: 8

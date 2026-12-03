@@ -22,7 +22,9 @@ def court_dims():
 @pytest.fixture
 def pipeline(tmp_path):
     """Pipeline with cache paths redirected to a temp directory."""
-    p = CalibrationPipeline()
+    with patch('src.core.utils.configs.PathResolver.get_path', return_value=str(tmp_path)) as mock_get_path:
+        # Force all path resolutions to go to the temp directory
+        p = CalibrationPipeline()
     p.homography_cache = tmp_path / "homography_cache.pkl"
     p.camera_pos_cache = tmp_path / "camera_pose_cache.pkl"
     return p
@@ -30,13 +32,13 @@ def pipeline(tmp_path):
 
 @pytest.fixture
 def mock_matrices():
-    return {"match1.mp4": np.zeros((3, 3), dtype=np.float32)}
+    return {"dummy_match1.mp4": np.zeros((3, 3), dtype=np.float32)}
 
 
 @pytest.fixture
 def mock_camera_poses():
     return {
-        "match1.mp4": {
+        "dummy_match1.mp4": {
             "camera_pos": np.zeros((3,),   dtype=np.float64),
             "K":          np.zeros((3, 3), dtype=np.float64),
             "R":          np.zeros((3, 3), dtype=np.float64),
@@ -64,13 +66,13 @@ class TestCalibrationPipeline:
         loaded_m, loaded_cp = pipeline._load_caches()
 
         # Structure of homography cache
-        assert "match1.mp4" in loaded_m
-        assert loaded_m["match1.mp4"].shape == (3, 3)
-        assert loaded_m["match1.mp4"].dtype == np.float32
+        assert "dummy_match1.mp4" in loaded_m
+        assert loaded_m["dummy_match1.mp4"].shape == (3, 3)
+        assert loaded_m["dummy_match1.mp4"].dtype == np.float32
 
         # Structure of camera pose cache
-        assert "match1.mp4" in loaded_cp
-        pose = loaded_cp["match1.mp4"]
+        assert "dummy_match1.mp4" in loaded_cp
+        pose = loaded_cp["dummy_match1.mp4"]
         assert set(pose.keys()) == {"camera_pos", "K", "R", "tvec"}
         assert pose["camera_pos"].shape == (3,)
         assert pose["K"].shape == (3, 3)
@@ -90,14 +92,14 @@ class TestCalibrationPipeline:
     def test_get_remaining_videos_partial_cache(self, pipeline, mock_matrices):
         """Only missing task is returned when homography is already cached."""
         remaining = pipeline._get_remaining_videos(
-            ["match1.mp4"], mock_matrices, {}
+            ["dummy_match1.mp4"], mock_matrices, {}
         )
-        assert remaining == {"match1.mp4": ["camera_pose"]}
+        assert remaining == {"dummy_match1.mp4": ["camera_pose"]}
 
     def test_get_remaining_videos_fully_cached(self, pipeline, mock_matrices, mock_camera_poses):
         """Fully-cached video is not included in remaining."""
         remaining = pipeline._get_remaining_videos(
-            ["match1.mp4"], mock_matrices, mock_camera_poses
+            ["dummy_match1.mp4"], mock_matrices, mock_camera_poses
         )
         assert remaining == {}
 

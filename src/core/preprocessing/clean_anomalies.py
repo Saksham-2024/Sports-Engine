@@ -226,14 +226,9 @@ class XYAnomalyHandler:
                 
                 
                 self.stats['segments_processed'] += 1
-        
-        # Concatenate all results
-        with open(self.path_resolver.get_path("tranSPORTmer.data.segment_mapping_json"), "w") as f:
-            json.dump(mapping, f)
 
         df_cleaned = pd.concat(results, ignore_index=True)
-        return df_cleaned, self.stats
-
+        return df_cleaned, self.stats, mapping
 
 class CleanDatasetPipeline:
     """Main preprocessing pipeline."""
@@ -244,7 +239,7 @@ class CleanDatasetPipeline:
         self.input_file = self.path_resolver.get_path("dataset_creation.transformer_dataset_csv")
         self.output_file = self.path_resolver.get_path("tranSPORTmer.data.cleaned_csv")
         self.stats_file = self.path_resolver.get_path("tranSPORTmer.data.cleaning_stats")
-        
+        self.mapping_file = self.path_resolver.get_path("tranSPORTmer.data.segment_mapping_json")
     
     def _run(self):
         os.makedirs(os.path.dirname(self.output_file), exist_ok=True)
@@ -264,7 +259,7 @@ class CleanDatasetPipeline:
             interp_threshold=5,
             mask_threshold=10
         )
-        df_cleaned, stats = self.handler.process_dataframe(df)
+        df_cleaned, stats, mapping = self.handler.process_dataframe(df)
         
         self.logger.info(f"\n      Results:")
         self.logger.info(f"        Segments processed: {stats['segments_processed']}")
@@ -283,7 +278,12 @@ class CleanDatasetPipeline:
         # Save stats
         with open(self.stats_file, 'w') as f:
             json.dump(stats, f, indent=2)
+        
+        with open(self.mapping_file, 'w') as f:
+            json.dump(mapping, f, indent=2)
+
         self.logger.info(f"      ✓ Stats saved to {self.stats_file}")
+        self.logger.info(f"      ✓ Mappings saved to {self.mapping_file}")
 
         print("✓ XY ANOMALY CLEANING COMPLETE")
 
