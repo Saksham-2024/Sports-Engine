@@ -1,5 +1,6 @@
 import subprocess
 import os
+import torch
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -24,12 +25,11 @@ SEGMENTS_PATH = os.path.join(configs['global']['project_root'], configs['dataset
 def get_available_gpus():
     """Returns list of GPU IDs available for use."""
     try:
-        import torch
         count = torch.cuda.device_count()
         return list(range(count))
     except:
-        # Fallback: assume single GPU
-        return [0]
+        # Fallback: assume no GPU
+        return []
 
 if torch.cuda.is_available():
     AVAILABLE_GPUS = get_available_gpus()
