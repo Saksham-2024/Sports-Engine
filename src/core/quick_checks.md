@@ -12,3 +12,4 @@
 12. can implement a path builder method to build paths to desired destinations (such as source or save dirs) so that i dont need to rewrite path before running commands again and again
 13. verify better error handling and better test coverage (improve on the unit tests and add functional, component and integration tests) across the project
 14. break down functions even further wherever possible.
+15. Can drop --large flag for tracknet entirely. it gives no meaningful addition to the results. Also, we can reaplace the weights mode with non overlap mode. thus we can improve the efficiency by 4x compared to --large weights mode. The next point is that non overlap mode performs worse during the start and the end of the rally, so to use this, we will need to consider how to drop the frames. Help can be taken from hte drop_frames.json file in corrected_test_label inside the TracknetV3 dir. To deal with potential variance in data - use a kalman filter probably
