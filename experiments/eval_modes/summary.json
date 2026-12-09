@@ -1,0 +1,32 @@
+{
+  "nonoverlap": {
+    "accuracy": 0.8979,
+    "precision": 0.8933,
+    "recall": 0.9906,
+    "f1": 0.9395,
+    "rmse_px": 34.8347,
+    "total_seconds": 1502.2,
+    "frames_per_second": 8.4,
+    "videos": 29,
+    "TP": 10026,
+    "TN": 1338,
+    "FP1": 564,
+    "FP2": 633,
+    "FN": 95
+  },
+  "weight": {
+    "accuracy": 0.9059,
+    "precision": 0.9039,
+    "recall": 0.9887,
+    "f1": 0.9444,
+    "rmse_px": 32.1597,
+    "total_seconds": 2777.9,
+    "frames_per_second": 4.6,
+    "videos": 29,
+    "TP": 10106,
+    "TN": 1359,
+    "FP1": 463,
+    "FP2": 612,
+    "FN": 116
+  }
+}

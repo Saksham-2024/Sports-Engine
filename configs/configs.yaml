@@ -14,6 +14,8 @@ dataset_creation:
   player_tracks_dir: "outputs/player_tracks"
   pre_final_csv: "outputs/pre_final_dataset.csv"
   transformer_dataset_csv: "outputs/transformer_dataset.csv"
+  max_parallel_matches: 4
+  retry_limit: 3
   
   # Calibration Caches
   homography_cache: "outputs/homography_cache.pkl"
@@ -28,9 +30,10 @@ dataset_creation:
   physics:
     gravity: 9.81
     air_density: 1.225
-    shuttle_mass: 0.0052  # kg
+    shuttle_mass: 0.0055  # kg
     drag_coefficient: 0.44
-    cross_section_area: 0.0033  # m^2
+    cross_section_area: 0.0028  # m^2
+    fps: 25
 
 tranSPORTmer:
   # Architecture
@@ -60,6 +63,7 @@ tranSPORTmer:
     normalized_csv: "outputs/transformer_dataset_normalized.csv"
     training_data_dir: "outputs/training_data"
     normalization_stats: "outputs/normalization_stats.json"
+    segment_mapping_json: "outputs/segment_mapping.json"
   weights:
     best_weights: "models/best_TranSPORTmer_weights.pth"
 
@@ -71,3 +75,11 @@ naive_bayes:
 models:
   sacnn: "models/sacnn.pt"
   yolo: "models/yolov8m.pt"
+  tracknet: "src/TrackNetV3"
+  tracknet_venv: "src/TrackNetV3/tracknet"
+
+dev_mode: True
+
+tracknet:
+  inference:
+    batch_size: 8
